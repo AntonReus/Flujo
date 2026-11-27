@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build API
+        working-directory: api
+        run: npm ci && npm run build && npm audit
+      - name: Build portal
+        working-directory: web
+        run: npm ci && npm run build
+      - name: Validate worker syntax
+        run: python -m py_compile worker/worker.py
+      - name: Validate Compose configuration
+        run: cp .env.example .env && docker compose config --quiet
