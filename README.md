@@ -1,5 +1,7 @@
 # Orquestador de Flujos Empresariales con Agentes Autónomos
 
+<img width="1864" height="884" alt="image" src="https://github.com/user-attachments/assets/7afaf79d-953d-4fdf-9d7f-ab87cdba79c5" />
+
 MVP event-driven para cargar documentos, procesarlos asincrónicamente y escalar excepciones a revisión humana.
 
 ## Arquitectura
